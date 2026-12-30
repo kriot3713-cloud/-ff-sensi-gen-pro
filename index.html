@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>FF SENSI GEN PRO</title>
+<style>
+:root{--bg:#101014;--panel:#1c1c24;--muted:#a9a9b4;--red:#ff493f;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29202a 0,#101014 48%);font-family:Arial,sans-serif;color:var(--white);min-height:100vh}
+main{max-width:520px;margin:auto;padding:26px 18px 42px}
+header{text-align:center;padding:16px 0 22px}header .logo{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#ff493f,#8e101b);font-size:28px;font-weight:900;box-shadow:0 10px 30px #ff493f33}
+h1{font-size:26px;letter-spacing:1px;margin:14px 0 6px}header p{font-size:11px;letter-spacing:2px;color:var(--muted);margin:0}
+.card{background:#1b1b23;border:1px solid #33333d;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:13px;letter-spacing:1.4px;color:var(--red);margin:0 0 16px}
+label{display:block;font-size:12px;color:#d1d1d8;margin:12px 0 7px}
+input,select{width:100%;background:#111117;border:1px solid #3a3a45;color:white;border-radius:10px;padding:13px;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#ff493f,#d92332);color:white;font-size:14px;font-weight:800;letter-spacing:.5px;margin-top:12px}
+.result{display:none}.item{display:flex;justify-content:space-between;align-items:center;background:#111117;border:1px solid #30303a;padding:13px 14px;border-radius:11px;margin:8px 0}.item b{font-size:18px;color:#ff6259}
+.note{font-size:11px;line-height:1.55;color:var(--muted);margin-top:14px}.foot{text-align:center;color:#777783;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">FF</div><h1>FF SENSI GEN PRO</h1><p>DEVICE-BASED SENSITIVITY GENERATOR</p></header>
+<section class="card">
+<h2>DEVICE DETAILS</h2>
+<label>Mobile Model</label><input id="model" placeholder="जैसे Redmi 14C 5G">
+<div class="grid">
+<div><label>RAM (GB)</label><input id="ram" type="number" min="1" max="24" placeholder="4"></div>
+<div><label>FPS</label><select id="fps"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></div>
+</div>
+<label>DPI</label><input id="dpi" type="number" min="200" max="800" placeholder="जैसे 420">
+</section>
+<section class="card">
+<h2>PLAYING STYLE</h2>
+<label>अपना गेमिंग स्टाइल चुनो</label>
+<select id="style"><option>One Tap Headshot</option><option>Drag Headshot</option><option>Freestyle</option><option>Rush Gameplay</option><option>Balanced</option></select>
+<button id="generate">GENERATE SENSITIVITY</button>
+</section>
+<section class="card result" id="result">
+<h2>YOUR GENERATED SETTINGS</h2>
+<div id="values"></div>
+<button id="copy">COPY SETTINGS</button>
+<div class="note">ये शुरुआती सुझाव हैं, आधिकारिक Free Fire सेटिंग्स नहीं। गेम की ट्रेनिंग में टेस्ट करके थोड़ा-थोड़ा एडजस्ट करें। हर फोन और खिलाड़ी पर नतीजे अलग हो सकते हैं।</div>
+</section>
+<div class="foot">Made for players • FF SENSI GEN PRO</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let copyText='';
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+$('generate').addEventListener('click',()=>{
+ const ram=Number($('ram').value)||4, fps=Number($('fps').value)||60, dpi=Number($('dpi').value)||420;
+ const style=$('style').value;
+ let base={'One Tap Headshot':185,'Drag Headshot':178,'Freestyle':180,'Rush Gameplay':175,'Balanced':165}[style];
+ base+=(fps>=90?5:fps<=30?-8:0)+(ram<=3?-5:ram>=8?3:0)+(dpi>=500?-4:dpi<=350?3:0);
+ const vals=[['General',clamp(base,100,200)],['Red Dot',clamp(base-8,90,200)],['2X Scope',clamp(base-18,80,200)],['4X Scope',clamp(base-30,70,200)],['Sniper Scope',clamp(base-55,40,200)],['Free Look',clamp(base-20,60,200)],['Fire Button Size',style==='One Tap Headshot'?52:style==='Drag Headshot'?55:50]];
+ $('values').innerHTML=vals.map(([k,v])=>`<div class="item"><span>${k}</span><b>${v}</b></div>`).join('');
+ copyText='FF SENSI GEN PRO\\n'+vals.map(([k,v])=>k+': '+v).join('\\n');
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(copyText);$('copy').textContent='COPIED ✓';setTimeout(()=>$('copy').textContent='COPY SETTINGS',1600)}
+ catch(e){const t=document.createElement('textarea');t.value=copyText;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='COPIED ✓';}
+});
+</script>
+</body></html>
