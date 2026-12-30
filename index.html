@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>FF SENSI GEN PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#080b16;color:white;
+ font-family:Arial,sans-serif;
+}
+header{text-align:center;margin:20px 0 30px}
+.logo{font-size:40px;color:#00eaff}
+h1{color:#00eaff;font-size:25px}
+.card{
+ background:#151c2d;border:1px solid #26374d;
+ border-radius:16px;padding:18px;margin:15px 0;
+}
+label{display:block;margin:15px 0 8px}
+select,input{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #00cde9;background:#0b1220;
+ color:white;font-size:16px;
+}
+button{
+ width:100%;padding:15px;margin-top:20px;
+ border:0;border-radius:10px;
+ background:#00d9f5;color:#06101b;
+ font-size:17px;font-weight:bold;
+}
+.result{color:#00eaff;font-size:20px;font-weight:bold}
+small{color:#aab8cc}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎯</div>
+<h1>FF SENSI GEN PRO</h1>
+<small>SMART SENSITIVITY GENERATOR</small>
+</header>
+
+<div class="card">
+<h2>⚡ Device Settings</h2>
+<label>Select Phone</label>
+<select id="phone">
+<option>Redmi 14C 5G</option>
+<option>Samsung Galaxy A06</option>
+<option>Other Android</option>
+</select>
+
+<label>Playing Style</label>
+<select id="style">
+<option value="head">One Tap Headshot</option>
+<option value="balanced">Balanced Player</option>
+<option value="drag">Drag Headshot</option>
+</select>
+
+<label>Game Sensitivity Range</label>
+<select id="range">
+<option value="high">High</option>
+<option value="medium">Medium</option>
+</select>
+
+<button onclick="generate()">GENERATE SENSITIVITY</button>
+</div>
+
+<div class="card" id="result">
+<h2>🎮 Your Settings</h2>
+<p>Generate दबाकर अपनी सेटिंग देखो।</p>
+</div>
+
+<div class="card">
+<h3>🔥 Important</h3>
+<small>ये शुरुआती suggested settings हैं। गेम में ट्रेनिंग मोड में टेस्ट करके अपनी सुविधा के अनुसार बदलाव करें। कोई भी सेटिंग 100% हेडशॉट की गारंटी नहीं देती।</small>
+</div>
+
+<script>
+function generate(){
+ let s=document.getElementById('style').value;
+ let r=document.getElementById('range').value;
+ let base=r==='high'?90:75;
+ if(s==='head')base+=5;
+ if(s==='drag')base+=2;
+ let vals=[
+ Math.min(100,base),
+ Math.min(100,base-5),
+ Math.min(100,base-10),
+ Math.min(100,base-15),
+ Math.min(100,base-20),
+ Math.min(100,base-25)
+ ];
+ let names=['General','Red Dot','2X Scope','4X Scope','Sniper Scope','Free Look'];
+ let html='<h2>🎯 SENSITIVITY RESULT</h2>';
+ names.forEach((n,i)=>{
+ html+='<p>'+n+': <span class="result">'+vals[i]+'</span></p>';
+ });
+ html+='<button onclick="copySettings()">COPY SETTINGS</button>';
+ document.getElementById('result').innerHTML=html;
+ window.settings=names.map((n,i)=>n+': '+vals[i]).join('\n');
+}
+function copySettings(){
+ navigator.clipboard.writeText(window.settings);
+ alert('Settings copied!');
+}
+</script>
+</body>
+</html>
